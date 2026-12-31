@@ -1,0 +1,11 @@
+{
+  "name": "booking",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "lint": "eslint .",
+    "test": "vitest run",
+    "precommit": "npm run lint && npm run test"
+  },
+  "devDependencies": { "eslint": "9.17.0", "vitest": "3.0.4" }
+}

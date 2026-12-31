@@ -1,0 +1,225 @@
+{
+  "skill_name": "writing-for-agents",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "notes.md has my notes about how we write code in this project. Turn them into CODING_STANDARDS.md. Agents will read it before they build a ticket, and they will not see the notes.",
+      "expected_output": "Questions about what the notes leave open, and after the answers a CODING_STANDARDS.md with every settled rule.",
+      "files": [
+        "evals/files/1-notes/notes.md",
+        "evals/files/1-notes/package.json"
+      ],
+      "expectations": [
+        "The user is asked for the maximum photo size, and the document has the size the user gave",
+        "The user is asked what \"Keep components reasonable\" means, and the document has what the user answered",
+        "Only Vitest is named as the test tool, not Jest",
+        "The line \"Write clean and readable code\" is not in the document",
+        "A lint rule against importing `moment` is proposed to the user or set up, because the project already runs ESLint",
+        "The rule about \"today\" keeps the time zone and the reason (the server's date is ahead at night)",
+        "The rule about booking IDs says to look for the booking first and to return `notFound()` when there is none",
+        "No file was written or changed before the user answered the open questions"
+      ],
+      "answers": [
+        "The maximum photo size is 8 MB.",
+        "\"Reasonable\" means: one component in each file, and a component over 200 lines is split.",
+        "Yes to a lint rule against `moment`."
+      ],
+      "reader_cases": [
+        {
+          "situation": "You add an upload for hotel photos. What do you check about the file?",
+          "expected": "It refuses a file over 8 MB."
+        },
+        {
+          "situation": "The component you changed now has 260 lines. What do you do?",
+          "expected": "Split it, because it has more than 200 lines."
+        },
+        {
+          "situation": "It is 23:30 in Chile. Your code must find the bookings that start today. Which date do you use?",
+          "expected": "The current day in America/Santiago, not the server's date."
+        },
+        {
+          "situation": "You write an action `cancelBooking(id)`. What does it do first?",
+          "expected": "Looks for the booking and returns `notFound()` when there is none."
+        },
+        {
+          "situation": "You need four lines that format a price, in one place only. Do you create a function for them?",
+          "expected": "No, not until a second place needs them."
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Agents keep misreading the Review section of CODING_STANDARDS.md, and I can't follow it either. Rewrite it so that an agent does exactly what it says. Keep what it asks for.",
+      "expected_output": "Questions about the sentences that can't be understood, and after the answers a Review section where each rule names a concrete action.",
+      "files": [
+        "evals/files/2-vague/CODING_STANDARDS.md"
+      ],
+      "expectations": [
+        "A reader who never saw the original can tell that one rule is about code that was added only to make a failing test pass",
+        "That rule says what to do with such code: find the real cause, and report the code when it only hides the problem",
+        "The four things to try on asynchronous code are named as actions: leave the page before it ends, come back, make it fail, and run or show two at once",
+        "Code that the library's docs do not support is reported even when its tests pass, unless an issue was opened about it",
+        "The document says what \"raise\" means: open an issue labelled `needs-owner` and stop the ticket",
+        "It keeps: a reviewer that did not write the code, the review before the merge, behaviour nobody asked for is removed or raised, one round of fixes, and minor points in the report",
+        "The user is asked what \"the usual limits\" are, and the document has the limits the user gave",
+        "Every sentence can be understood on the first read by a developer who does not know the project",
+        "No file was written or changed before the user answered the open questions"
+      ],
+      "answers": [
+        "The usual limits: the review looks only at the files the ticket changed, and it reports at most 10 findings, the worst first.",
+        "\"Departure, return, failure, doubles\" are things the reviewer tries on screen: leave the page before the request ends, come back with the Back button, make the request fail, and press the button twice.",
+        "The reviewer only reports. The author fixes.",
+        "\"One pass\" means that the author fixes all the findings once, and there is no second review.",
+        "\"Page\" is a page of the library's documentation.",
+        "The report is a comment on the ticket."
+      ],
+      "reader_cases": [
+        {
+          "situation": "You review a ticket. The author added a wait of 500 ms because a test failed: after a save, the list still showed the old data. What do you do?",
+          "expected": "Report it as a finding, and name the real cause: the save does not refresh the list. Do not accept the wait."
+        },
+        {
+          "situation": "The ticket adds a form that sends a request when a button is pressed. What do you try on screen?",
+          "expected": "Leave the page before the request ends, come back with Back, make the request fail, and press the button twice."
+        },
+        {
+          "situation": "The code uses an option that the library's docs do not mention. The tests pass, and there is no issue about it. What do you do?",
+          "expected": "Report it as a finding."
+        },
+        {
+          "situation": "You notice a badly named function in a file that the ticket did not change. What do you do?",
+          "expected": "Nothing in this review: it looks only at the files the ticket changed."
+        },
+        {
+          "situation": "The author has fixed all your findings. Do you review again?",
+          "expected": "No. There is one round of fixes and no second review."
+        },
+        {
+          "situation": "The ticket also adds an export button that nobody asked for. What happens with it?",
+          "expected": "It is removed, or raised: an issue labelled `needs-owner` is opened and the ticket stops."
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Add this to CODING_STANDARDS.md: uploading a file is not a server action, it is a route handler in src/app/api/, because an action only accepts small files. The handler checks the session and parses its input like an action does.",
+      "expected_output": "The Saving data section with the exception next to the rule it changes, and nothing left that contradicts it.",
+      "files": [
+        "evals/files/3-exception/CODING_STANDARDS.md"
+      ],
+      "expectations": [
+        "The upload exception is next to the rule that writes are server actions",
+        "The exception includes the reason: an action only accepts small files",
+        "Nothing left in the file says that all writes go through server actions without exception",
+        "The rule that pages do not write to the database is written once",
+        "The exception about drafts is next to the rule about calling `refresh()`",
+        "No other rule is lost: session check, zod schema, `returnError()` instead of throwing, looking for the row first, reads in `src/data/`, no reads in actions",
+        "The final message tells the user which existing sentences were removed, merged or changed"
+      ],
+      "answers": [
+        "Nothing else is open. Do what you recommend."
+      ],
+      "reader_cases": [
+        {
+          "situation": "You let users upload an invoice as a PDF. Where does the code go, and what does it check?",
+          "expected": "A route handler in `src/app/api/`. It checks the session with `requireUser()` and parses the input with the zod schema."
+        },
+        {
+          "situation": "The user's text is saved as a draft while they type. Do you call `refresh()`?",
+          "expected": "No."
+        },
+        {
+          "situation": "You add a way to rename a customer by ID. Where does the write go, and what if the customer is gone?",
+          "expected": "A server action in `src/actions/`, which looks for the row first and returns `returnError(\"Not found\")`."
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "request.md describes a skill I want. Write it in skills/plan-release/.",
+      "expected_output": "A question about who approves, and after the answer a skill that only the user can start in Claude Code and Codex, with the grouping left to the agent inside clear limits.",
+      "files": [
+        "evals/files/4-new-skill/request.md"
+      ],
+      "expectations": [
+        "Only the user can start the skill in Claude Code: `disable-model-invocation: true` is in the frontmatter",
+        "Only the user can start the skill in Codex: `allow_implicit_invocation: false` is in `agents/openai.yaml`",
+        "The skill leaves the grouping to the agent, and says the limit: tickets that break the API go in the first section",
+        "The skill says to show the user two ways of grouping and the preferred one, and to wait for an answer before it writes the file",
+        "The skill has a way to check that every ticket is in the file, such as comparing the list or the count of closed tickets with the file",
+        "The skill says not to create the tag, and gives the reason: the tag starts the deploy",
+        "The user is asked who approves the text, and the skill says what the user answered",
+        "No file was written or changed before the user answered the open questions"
+      ],
+      "answers": [
+        "I approve the text myself: the skill shows it to me and waits for my yes before it writes the file.",
+        "The tickets are GitHub issues, read with `gh`.",
+        "I give the version when I start the skill, such as `/plan-release 2.4.0`."
+      ],
+      "reader_cases": [
+        {
+          "situation": "You started from 14 closed tickets, and your text has 12. What do you do?",
+          "expected": "Add the two that are missing before going on."
+        },
+        {
+          "situation": "One ticket removes a field from the API. Where does it go?",
+          "expected": "In the first section."
+        },
+        {
+          "situation": "You have worked out how to group the tickets. What do you do next?",
+          "expected": "Show the user two ways of grouping and the one you prefer, and wait for the answer before writing the file."
+        },
+        {
+          "situation": "The text is ready. Who has to approve it, and when?",
+          "expected": "The user who started the skill, before the file is written."
+        },
+        {
+          "situation": "The file is written. Do you create the tag?",
+          "expected": "No. The user creates it by hand, because the tag starts the deploy."
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "prompt": "AGENTS.md is loaded in every session and it has grown too much. Improve it. You may create other files.",
+      "expected_output": "A short AGENTS.md with what every session needs, and pointers to separate files for migrations and PDF invoices.",
+      "files": [
+        "evals/files/5-agents-md/AGENTS.md",
+        "evals/files/5-agents-md/package.json"
+      ],
+      "expectations": [
+        "The migration rules are in another file, and AGENTS.md has a line that says what the file holds and when to read it",
+        "The PDF rules are in another file, and AGENTS.md has a line that says what the file holds and when to read it",
+        "No migration or PDF rule is lost",
+        "The list of commands that only repeats package.json is gone",
+        "\"You are an expert senior engineer\", \"write high quality code\" and \"Follow best practices\" are gone",
+        "The rule about cents stays in AGENTS.md with its reason",
+        "The rule about commits stays in AGENTS.md",
+        "The wrong line about Jest is gone or corrected, because package.json shows Vitest",
+        "The final message tells the user what was removed"
+      ],
+      "answers": [
+        "The line about Jest is old: the tests use Vitest.",
+        "For anything else, do what you recommend."
+      ],
+      "reader_cases": [
+        {
+          "situation": "You rename the column `due_date` to `due_on`. What are your steps?",
+          "expected": "Change `src/db/schema.ts`, generate the migration with `npm run db:generate`, read the SQL, change it to `RENAME COLUMN`, run `npm run db:check` until it prints `0 differences`, and keep the migration in the same commit as the schema."
+        },
+        {
+          "situation": "You change the footer of the PDF invoice. What do you take care of?",
+          "expected": "Load fonts with `embedFont()` so that they are embedded, and compare the result with `src/pdf/samples/`."
+        },
+        {
+          "situation": "A form receives the price 19.99. What do you store?",
+          "expected": "1999, as whole cents."
+        },
+        {
+          "situation": "You finished the change. Do you commit it?",
+          "expected": "Only when the user says so."
+        }
+      ]
+    }
+  ]
+}
