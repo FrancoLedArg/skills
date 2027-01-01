@@ -1,6 +1,6 @@
 # AGENTS.md
 
-Franco's own skills, installed in his projects with `npx skills add FrancoLedArg/skills`. Each one starts from an existing skill, its **original**, and is rewritten with the rules he works by. `UPSTREAM.md` lists the original of each skill.
+Franco's own skills, installed in his projects with `npx skills add FrancoLedArg/skills`. Each one starts from an existing skill, its **original**, and is rewritten with the rules he works by. `UPSTREAM.md` lists the original of each skill. `explore` has none.
 
 **Starting a session**: read `docs/plan.md`. It holds the next skill, the steps for each one and every decision so far. Keep it current: it is how the next session knows where things stand.
 

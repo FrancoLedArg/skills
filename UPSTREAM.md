@@ -27,6 +27,8 @@ Franco worked with his skills as they were at `4ae2317` (2026-10-31), except `im
 | new name to pick | `skills/engineering/setup-matt-pocock-skills` | |
 | new name to pick | `skills/engineering/ask-matt` | |
 
+`explore` has no original. It was written from Franco's conversations (#13). `wayfinder` is the closest one: when it changes, look for ideas that serve `explore`.
+
 ## Reading the changes
 
 The clone is in `reference/matt-skills/`, which git ignores. On another computer: `git clone https://github.com/mattpocock/skills reference/matt-skills`.

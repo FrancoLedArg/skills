@@ -1,0 +1,5 @@
+interface:
+  display_name: "Explore"
+  short_description: "Divide a wide idea into issues to explore"
+policy:
+  allow_implicit_invocation: false
