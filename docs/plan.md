@@ -61,7 +61,7 @@ The other originals don't appear in those sessions. Each one waits until Franco 
 
 ## Open
 
-- How can the care of the code be made reliable? One feature was closed with its tests passing and its review done. The next day, a deeper review that Franco asked for found that the code broke rules that were already written. So more written rules, one more reviewer or more tests may not be enough. This is the main question of the code part.
+- How can the care of the code be made reliable? This is the main question of the code part. It was explored on 2027-01-01 and divided into five issues, #15 to #19, under #5. The agent recommended to start with #17.
 - Is "design before code" a skill of its own or part of `implement` and `implement-spec`? Decide in group 4.
 - How do his personal preferences reach every project: a file in `~/.claude/rules/`, which only Claude Code reads, or the `AGENTS.md` the setup skill writes? Decide in group 6.
 - Should `writing-for-agents` call `grilling` to ask its open questions? Today it asks them itself, in one message ("Ask the user first"). Decide when `grilling` is reviewed.
